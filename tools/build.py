@@ -42,7 +42,7 @@ SVG = {
 def img(name, alt, cls="", eager=False, pos=""):
     style = f' style="object-position:{pos}"' if pos else ""
     load = 'fetchpriority="high" decoding="async"' if eager else 'loading="lazy" decoding="async"'
-    ext = "png" if name.startswith("logo") else "webp"
+    ext = "png" if name.startswith(("logo", "about-")) else "webp"
     return f'<img src="{BASE}/assets/img/{name}.{ext}" alt="{escape(alt)}" {load}{style}{" class=" + chr(34) + cls + chr(34) if cls else ""}>'
 
 
@@ -89,7 +89,7 @@ def head(title, desc, path):
 <meta property="og:title" content="{escape(full)}">
 <meta property="og:description" content="{escape(desc)}">
 <meta property="og:image" content="{SITE['url']}/assets/img/hero-staff.webp">
-<link rel="icon" href="{BASE}/assets/img/logo-mark.png">
+<link rel="icon" href="{BASE}/assets/img/about-outline.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600&display=swap">
@@ -149,12 +149,18 @@ def cta_block():
 
 
 def about_block():
-    items = [("message", "創業者あいさつ"), ("outline", "会社概要"), ("precepts", "みとうメディカルの20訓"), ("access", "アクセスマップ")]
-    links = "".join(f'<li><a href="{BASE}/company/#{a}">{SVG["arrow"]}{t}</a></li>' for a, t in items)
+    items = [("message", "創業者あいさつ", "Message", "about-founder", "創業者の写真"),
+             ("outline", "会社概要", "Outline", "about-outline", "みとうメディカルのロゴ"),
+             ("precepts", "みとうメディカルの20訓", "20 Precepts", "about-precepts", "みとうメディカル20訓の書"),
+             ("access", "アクセスマップ", "Access", "about-access", "地図のイラスト")]
+    cards = "".join(
+        f'<a class="about-card" href="{BASE}/company/#{a}"><span class="about-media">{img(im, alt)}</span>'
+        f'<span class="about-text"><small>{en}</small><b>{t}</b></span></a>'
+        for a, t, en, im, alt in items)
     return f"""<section class="about-mini" aria-labelledby="about-h">
-  <div class="wrap reveal">
-    <div class="about-mini-head"><span class="eyebrow">About us</span><h2 id="about-h">みとうメディカルについて</h2></div>
-    <ul>{links}</ul>
+  <div class="wrap">
+    <div class="about-mini-head reveal"><span class="eyebrow">About us</span><h2 id="about-h">みとうメディカルについて</h2></div>
+    <div class="about-grid reveal-stagger">{cards}</div>
   </div>
 </section>
 """

@@ -16,7 +16,7 @@ OUT = ROOT / "assets" / "img"
 OUT.mkdir(parents=True, exist_ok=True)
 MANIFEST = json.loads((ROOT / "tools" / "images.json").read_text(encoding="utf-8"))
 UA = {"User-Agent": "Mozilla/5.0 (site-renewal asset fetch)"}
-KEEP_PNG = {"logo", "logo-mark", "logo-wide"}
+KEEP_PNG = {"logo", "logo-wide", "about-founder", "about-outline", "about-precepts", "about-access"}
 MAX_W = {"hero-staff": 2400, "group": 2000}
 
 

@@ -3,9 +3,6 @@
   "logo": [
     "https://www.mitouph.com/wp-content/themes/mitou/images/common/logo_header1.png"
   ],
-  "logo-mark": [
-    "https://www.mitouph.com/wp-content/themes/mitou/images/page/img_home9.png"
-  ],
   "hero-staff": [
     "https://www.mitouph.com/wp-content/uploads/2024/10/20240917-72.jpg",
     "https://www.mitouph.com/wp-content/uploads/2024/10/20240917-72-768x513.jpg"
@@ -183,5 +180,17 @@
   "homes-2": [
     "https://www.mitouph.com/wp-content/uploads/2026/06/4511015bbe9c032c6a93972841ac22de.png",
     "https://www.mitouph.com/wp-content/uploads/2026/06/4511015bbe9c032c6a93972841ac22de-768x648.png"
+  ],
+  "about-founder": [
+    "https://www.mitouph.com/wp-content/themes/mitou/images/page/img_home9.png"
+  ],
+  "about-outline": [
+    "https://www.mitouph.com/wp-content/themes/mitou/images/page/img_home10.png"
+  ],
+  "about-precepts": [
+    "https://www.mitouph.com/wp-content/themes/mitou/images/page/img_home11.png"
+  ],
+  "about-access": [
+    "https://www.mitouph.com/wp-content/themes/mitou/images/page/img_home12.png"
   ]
 }

@@ -425,13 +425,19 @@ p { margin: 0 0 1em; }
 br.sp { display: none; }
 @media (max-width: 640px) { br.sp { display: inline; } }
 
-/* small "About us" links at the bottom of the home page */
-.about-mini { padding: 0 0 clamp(36px, 5vw, 56px); }
-.about-mini .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 40px; border-top: 1px solid var(--line); padding-top: 26px; }
+/* small "About us" photo + text cards at the bottom of the home page */
+.about-mini { padding: 0 0 clamp(40px, 6vw, 72px); }
+.about-mini .wrap { border-top: 1px solid var(--line); padding-top: clamp(28px, 4vw, 40px); }
+.about-mini-head { margin-bottom: 18px; }
 .about-mini .eyebrow { margin-bottom: 2px; font-size: 10.5px; }
-.about-mini h2 { font-size: 16px; letter-spacing: .1em; }
-.about-mini ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 26px; }
-.about-mini a { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; font-size: 13.5px; text-decoration: none; color: var(--ink-2); transition: color .3s; }
-.about-mini a:hover { color: var(--brand); }
-.about-mini svg { width: 13px; height: 13px; color: var(--brand); }
-@media (max-width: 640px) { .about-mini ul { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; width: 100%; } .about-mini a { font-size: 13px; } }
+.about-mini h2 { font-size: 17px; letter-spacing: .1em; }
+.about-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; max-width: 880px; }
+.about-card { display: flex; flex-direction: column; text-decoration: none; color: var(--ink); background: #fff; box-shadow: var(--raised); transition: transform .5s var(--ease), box-shadow .5s var(--ease); }
+.about-card:hover { transform: translateY(-4px); box-shadow: var(--raised-lift); }
+.about-media { display: grid; place-items: center; aspect-ratio: 4 / 3; background: var(--bg-tint); overflow: hidden; }
+.about-media img { width: 62%; height: auto; aspect-ratio: 1; object-fit: contain; transition: transform 1s var(--ease); }
+.about-card:hover .about-media img { transform: scale(1.06); }
+.about-text { display: block; padding: 10px 12px 12px; border-top: 2px solid var(--brand); }
+.about-text small { display: block; font-size: 9.5px; letter-spacing: .2em; color: var(--brand); text-transform: uppercase; }
+.about-text b { font-weight: 600; font-size: 13px; letter-spacing: .04em; }
+@media (max-width: 640px) { .about-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; } .about-text b { font-size: 12.5px; } }
