@@ -28,6 +28,7 @@ SVG = {
     "tel": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/></svg>',
     "map": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0119 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',
     "arrow": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+    "ig": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".9" fill="currentColor" stroke="none"/></svg>',
     "ext": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5"/></svg>',
     # quick-link icons
     "pharmacy": '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="5" y="9" width="22" height="18" rx="4"/><path d="M11 9V6h10v3M16 13v10M11 18h10"/></svg>',
@@ -42,7 +43,7 @@ SVG = {
 def img(name, alt, cls="", eager=False, pos=""):
     style = f' style="object-position:{pos}"' if pos else ""
     load = 'fetchpriority="high" decoding="async"' if eager else 'loading="lazy" decoding="async"'
-    ext = "png" if name.startswith(("logo", "about-")) else "webp"
+    ext = "png" if name.startswith(("logo", "about-", "banner-")) else "webp"
     return f'<img src="{BASE}/assets/img/{name}.{ext}" alt="{escape(alt)}" {load}{style}{" class=" + chr(34) + cls + chr(34) if cls else ""}>'
 
 
@@ -116,9 +117,11 @@ def header(active):
       <div class="nav-cta">
         <a class="btn btn-line" href="{SITE['line']}" target="_blank" rel="noopener">{SVG['line']}LINEでお問い合わせ</a>
         <a class="btn btn-tel" href="tel:{SITE['tel'].replace('-', '')}">{SVG['tel']}TEL {SITE['tel']}</a>
+        <a class="btn btn-tel" href="https://www.instagram.com/mitoumedicalco.ltd/" target="_blank" rel="noopener">{SVG['ig']}公式Instagram</a>
       </div>
     </nav>
     <div class="hdr-cta">
+      <a class="ig-link" href="https://www.instagram.com/mitoumedicalco.ltd/" target="_blank" rel="noopener" aria-label="みとうメディカル公式Instagram（新しいタブで開きます）">{SVG['ig']}</a>
       <a class="btn btn-tel" href="tel:{SITE['tel'].replace('-', '')}">{SVG['tel']}{SITE['tel']}</a>
       <a class="btn btn-line" href="{SITE['line']}" target="_blank" rel="noopener">{SVG['line']}お問い合わせ</a>
     </div>
@@ -161,6 +164,10 @@ def about_block():
   <div class="wrap">
     <div class="about-mini-head reveal"><span class="eyebrow">About us</span><h2 id="about-h">みとうメディカルについて</h2></div>
     <div class="about-grid reveal-stagger">{cards}</div>
+    <div class="partner-banners reveal">
+      <a href="http://www.kuraokaclinic.com/" target="_blank" rel="noopener"><img src="{BASE}/assets/img/banner-kuraoka.png" alt="Kuraoka Clinic バイリンガルの最先端医療サービス" loading="lazy"></a>
+      <a href="http://kanaedental.com/" target="_blank" rel="noopener"><img src="{BASE}/assets/img/banner-kanae.png" alt="かなえデンタルクリニック" loading="lazy"></a>
+    </div>
   </div>
 </section>
 """
@@ -186,8 +193,8 @@ def footer():
       </ul></div>
     </div>
     <div class="foot-bottom">
-      <span>Copyright © Mitou Medical CO.,LTD All Rights Reserved.</span>
-      <span>本サイトはリニューアル提案用のプレビューです（検索エンジン非公開）。</span>
+      <span>Copyright © Mitou Medical CO.,LTD All Rights Reserved.<br><small>本サイトはリニューアル提案用のプレビューです（検索エンジン非公開）。</small></span>
+      <span class="credit">Website designed by <a href="https://silverfoxpro.com/jap/" target="_blank" rel="noopener" style="white-space:nowrap">Silver Fox Production ATL, Inc.</a></span>
     </div>
   </div>
 </footer>
