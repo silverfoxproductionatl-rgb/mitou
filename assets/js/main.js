@@ -38,6 +38,70 @@
     document.querySelectorAll('.reveal, .reveal-stagger').forEach(el => el.classList.add('in'));
   }
 
+  /* ---------- Entrance: tiles fall from above and settle ---------- */
+  const onView = (el, fn, margin = '0px 0px -10% 0px') => {
+    if (!('IntersectionObserver' in window)) { fn(); return; }
+    const o = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { o.disconnect(); fn(); } }, { rootMargin: margin, threshold: .15 });
+    o.observe(el);
+  };
+  document.querySelectorAll('[data-anim="drop"]').forEach(box => {
+    if (reduce) return;
+    const kids = [...box.children];
+    box.classList.add('drop-ready');
+    onView(box, () => {
+      kids.forEach((k, i) => {
+        k.style.animationDelay = (i * 90) + 'ms';
+        k.classList.add('drop-in');
+        k.addEventListener('animationend', () => { k.classList.remove('drop-in'); k.style.animationDelay = ''; }, { once: true });
+      });
+      box.classList.remove('drop-ready');
+    });
+  });
+
+  /* ---------- Entrance: cards gather like a deck in the centre, fan open, then deal to their places ---------- */
+  document.querySelectorAll('[data-anim="deal"]').forEach(box => {
+    if (reduce) return;
+    const kids = [...box.children];
+    box.classList.add('deal-ready');
+    onView(box, () => {
+      const bb = box.getBoundingClientRect();
+      const cx = bb.left + bb.width / 2, cy = bb.top + bb.height / 2;
+      const n = kids.length, mid = (n - 1) / 2;
+      const deck = kids.map((k, i) => {
+        const r = k.getBoundingClientRect();
+        const s = Math.min(1, 240 / r.width, 300 / r.height);       // shrink to a playing-card size
+        return { k, dx: cx - (r.left + r.width / 2), dy: cy - (r.top + r.height / 2), s, i };
+      });
+      // 1) stacked deck in the centre
+      deck.forEach(({ k, dx, dy, s, i }) => {
+        k.style.transition = 'none';
+        k.style.zIndex = String(10 + n - i);
+        k.style.transformOrigin = '50% 100%';
+        k.style.transform = `translate(${dx}px, ${dy + 40}px) scale(${s * .9}) rotate(0deg)`;
+        k.style.opacity = '0';
+      });
+      box.classList.remove('deal-ready');
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        // 2) the deck appears and fans open like playing cards
+        deck.forEach(({ k, dx, dy, s, i }) => {
+          k.style.transition = 'transform .6s cubic-bezier(.2,.8,.2,1), opacity .35s ease';
+          k.style.opacity = '1';
+          k.style.transform = `translate(${dx}px, ${dy}px) scale(${s}) rotate(${(i - mid) * 9}deg)`;
+        });
+        // 3) each card is dealt to its place
+        setTimeout(() => {
+          deck.forEach(({ k, i }) => {
+            setTimeout(() => {
+              k.style.transition = 'transform .9s cubic-bezier(.22,1,.36,1), box-shadow .55s ease';
+              k.style.transform = 'none';
+              setTimeout(() => { k.style.transition = ''; k.style.transform = ''; k.style.zIndex = ''; k.style.transformOrigin = ''; k.style.opacity = ''; }, 950);
+            }, i * 130);
+          });
+        }, 850);
+      }));
+    }, '0px 0px -20% 0px');
+  });
+
   /* ---------- YouTube facade (loads only on click) ---------- */
   const bindYt = scope => scope.querySelectorAll('.yt:not([data-bound])').forEach(b => {
     b.dataset.bound = '1';

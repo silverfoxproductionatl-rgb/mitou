@@ -324,7 +324,7 @@ def build_home():
 </section>
 
 <section class="section first" aria-label="メニュー">
-  <div class="wrap"><div class="quick reveal-stagger" data-group="quick" aria-label="事業・会社の概要">{quick}</div></div>
+  <div class="wrap"><div class="quick" data-anim="drop" data-group="quick" aria-label="事業・会社の概要">{quick}</div></div>
 </section>
 
 <section class="section glow" id="concept" aria-labelledby="concept-h">
@@ -352,7 +352,7 @@ def build_home():
   <div class="wrap">
     <div class="sec-head reveal"><span class="eyebrow">Business</span><h2 id="biz-h">事業紹介</h2>
       <p>保育・医療・介護。地域の暮らしにかかせないサービスを、ひとつのグループで。</p></div>
-    <div class="bento reveal-stagger" data-group="biz">{biz_cards}</div>
+    <div class="bento" data-anim="deal" data-group="biz">{biz_cards}</div>
   </div>
 </section>
 
