@@ -65,7 +65,7 @@ p { margin: 0 0 1em; }
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px;
   padding: 10px 22px; border-radius: 999px; text-decoration: none; font-family: var(--serif);
-  font-size: 14px; letter-spacing: .08em; border: 1px solid transparent; cursor: pointer;
+  font-size: 14px; letter-spacing: .08em; border: 1px solid transparent; cursor: pointer; white-space: nowrap;
   transition: transform .35s var(--ease), box-shadow .35s var(--ease), background .35s var(--ease);
 }
 .btn:hover { transform: translateY(-2px); }
@@ -80,8 +80,12 @@ p { margin: 0 0 1em; }
 .nav-open .menu-btn span:nth-child(2) { opacity: 0; }
 .nav-open .menu-btn span:nth-child(3) { transform: translateY(-5.5px) rotate(-45deg); }
 
-@media (max-width: 1180px) {
+@media (max-width: 1400px) {
   .hdr-cta .btn-tel { display: none; }
+}
+@media (max-width: 1240px) {
+  .site-nav a { padding: 8px 8px; font-size: 13px; letter-spacing: .04em; }
+  .brand-name { display: none; }
 }
 @media (max-width: 1040px) {
   :root { --hdr: 60px; }
@@ -104,6 +108,7 @@ p { margin: 0 0 1em; }
   .nav-open { overflow: hidden; }
 }
 @media (min-width: 1041px) { .site-nav .nav-cta { display: none; } }
+@media (max-width: 1040px) { .brand-name { display: inline; } }
 @media (max-width: 350px) { .brand-name { display: none; } }
 
 /* ---------- Layout ---------- */

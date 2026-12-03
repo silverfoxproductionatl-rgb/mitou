@@ -135,7 +135,7 @@ def cta_block():
       <h2 id="cta-h" style="font-size:clamp(22px,3vw,32px)">ご相談・お問い合わせ</h2>
       <p class="lead" style="margin-top:12px">お薬のこと、介護のこと、保育のこと。ささいなことでもお気軽にご相談ください。</p>
       <a class="tel-big" href="tel:{SITE['tel'].replace('-', '')}">TEL {SITE['tel']}</a>
-      <p class="note">受付時間：{SITE['hours']}（代表）／ FAX {SITE['fax']}</p>
+      <p class="note">受付時間：{SITE['hours']}（代表）／ <span style="white-space:nowrap">FAX {SITE['fax']}</span></p>
       <div class="cta-actions">
         <a class="btn btn-primary" href="{SITE['line']}" target="_blank" rel="noopener">{SVG['line']}LINEでお問い合わせ</a>
         <a class="btn btn-ghost" href="{BASE}/company/#access">{SVG['map']}アクセス</a>
@@ -299,7 +299,7 @@ def build_home():
 </section>
 
 <section class="band" aria-labelledby="global-h">
-  {img("care-537", "グループホームで利用者さまと笑顔で過ごす外国人スタッフ", pos="50% 30%")}
+  {img("care-537", "グループホームで利用者さまと笑顔で過ごす外国人スタッフ", pos="60% 18%")}
   <div class="wrap">
     <div class="glass-title reveal">
       <span class="eyebrow">Diversity</span>
