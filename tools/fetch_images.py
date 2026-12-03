@@ -75,7 +75,10 @@ for name, urls in MANIFEST.items():
     if im.width > w:
         im = im.resize((w, round(im.height * w / im.width)), Image.LANCZOS)
     im.save(OUT / f"{name}.webp", "WEBP", quality=78, method=6)
-    print(f"ok {name}.webp {im.size}")
+    # small version for phones / card thumbnails (faster decode, smoother scrolling)
+    sm = im if im.width <= 800 else im.resize((800, round(im.height * 800 / im.width)), Image.LANCZOS)
+    sm.save(OUT / f"{name}-m.webp", "WEBP", quality=76, method=6)
+    print(f"ok {name}.webp {im.size} + {name}-m.webp {sm.size}")
 
 if failed:
     print("FAILED:", ", ".join(failed))
