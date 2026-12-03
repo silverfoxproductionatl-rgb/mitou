@@ -20,7 +20,7 @@ KEEP_PNG = {"logo", "logo-mark", "logo-wide"}
 MAX_W = {"hero-staff": 2400, "group": 2000}
 
 
-TRIM_SIDES = {"ph-24", "ph-168"}  # 左右に単色の帯がある写真
+TRIM_SIDES = {"ph-24", "ph-168", "news-showacho"}  # 左右に単色の帯がある写真
 
 
 def trim_sides(im):
