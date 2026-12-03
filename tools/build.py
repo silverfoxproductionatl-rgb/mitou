@@ -117,7 +117,7 @@ def header(active):
       <div class="nav-cta">
         <a class="btn btn-line" href="{SITE['line']}" target="_blank" rel="noopener">{SVG['line']}LINEでお問い合わせ</a>
         <a class="btn btn-tel" href="tel:{SITE['tel'].replace('-', '')}">{SVG['tel']}TEL {SITE['tel']}</a>
-        <a class="btn btn-tel" href="https://www.instagram.com/mitoumedicalco.ltd/" target="_blank" rel="noopener">{SVG['ig']}公式Instagram</a>
+        <a class="btn btn-tel btn-ig" href="https://www.instagram.com/mitoumedicalco.ltd/" target="_blank" rel="noopener">{SVG['ig']}公式Instagram</a>
       </div>
     </nav>
     <div class="hdr-cta">

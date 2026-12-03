@@ -446,10 +446,13 @@ br.sp { display: none; }
 .partner-banners a:hover { transform: translateY(-3px); box-shadow: var(--raised-lift); }
 .partner-banners img { width: 100%; height: auto; }
 @media (max-width: 640px) { .partner-banners { gap: 10px; } .partner-banners a { flex-basis: calc(50% - 5px); } }
-/* Instagram in the header */
-.ig-link { display: grid; place-items: center; width: 40px; height: 40px; color: #fff; opacity: .9; border: 1px solid rgba(255,255,255,.35); border-radius: 2px; transition: background .3s, opacity .3s; }
-.ig-link:hover { background: rgba(255,255,255,.14); opacity: 1; }
-.ig-link svg { width: 19px; height: 19px; }
+/* Instagram in the header: soft Instagram gradient, toned down */
+.ig-link { display: grid; place-items: center; width: 38px; height: 38px; color: #fff; border-radius: 10px;
+  background: linear-gradient(45deg, #e8c27c 0%, #e39a83 30%, #d97c9b 60%, #a58bd3 100%);
+  opacity: .82; box-shadow: 0 2px 8px rgba(0,0,0,.12); transition: opacity .3s, transform .3s var(--ease); }
+.ig-link:hover { opacity: 1; transform: translateY(-1px); }
+.ig-link svg { width: 20px; height: 20px; }
+.nav-cta .btn-ig { border-color: transparent; background: linear-gradient(45deg, #e8c27c, #e39a83 30%, #d97c9b 60%, #a58bd3); opacity: .9; }
 .foot-bottom small { font-size: 11px; opacity: .8; }
 .foot-bottom .credit { margin-left: auto; text-align: right; align-self: flex-end; }
 .foot-bottom .credit a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
