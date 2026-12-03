@@ -431,7 +431,7 @@ br.sp { display: none; }
 .about-mini-head { margin-bottom: 18px; text-align: center; }
 .about-mini .eyebrow { margin-bottom: 2px; font-size: 10.5px; }
 .about-mini h2 { font-size: 17px; letter-spacing: .1em; }
-.about-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; max-width: 880px; margin: 0 auto; }
+.about-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; max-width: 700px; margin: 0 auto; }
 .about-card { display: flex; flex-direction: column; text-decoration: none; color: var(--ink); background: #fff; box-shadow: var(--raised); transition: transform .5s var(--ease), box-shadow .5s var(--ease); }
 .about-card:hover { transform: translateY(-4px); box-shadow: var(--raised-lift); }
 .about-media { display: grid; place-items: center; aspect-ratio: 4 / 3; background: var(--bg-tint); overflow: hidden; }
@@ -440,7 +440,7 @@ br.sp { display: none; }
 .about-text { display: block; padding: 10px 12px 12px; border-top: 2px solid var(--brand); }
 .about-text small { display: block; font-size: 9.5px; letter-spacing: .2em; color: var(--brand); text-transform: uppercase; }
 .about-text b { font-weight: 600; font-size: 13px; letter-spacing: .04em; }
-@media (max-width: 640px) { .about-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; } .about-text b { font-size: 12.5px; } }
+@media (max-width: 640px) { .about-grid { gap: 8px; } .about-media img { width: 74%; } .about-text { padding: 8px 8px 10px; } .about-text small { font-size: 8.5px; letter-spacing: .1em; } .about-text b { font-size: 11.5px; letter-spacing: 0; } }
 .partner-banners { display: flex; justify-content: center; flex-wrap: wrap; gap: 16px; margin: clamp(28px, 4vw, 40px) auto 0; max-width: 880px; }
 .partner-banners a { flex: 0 1 300px; display: block; background: #fff; box-shadow: var(--raised); transition: transform .5s var(--ease), box-shadow .5s var(--ease); }
 .partner-banners a:hover { transform: translateY(-3px); box-shadow: var(--raised-lift); }
@@ -461,3 +461,56 @@ br.sp { display: none; }
 .sheet.dragging, .sheet.dragging * { cursor: grabbing; user-select: none; -webkit-user-select: none; }
 .sheet a, .sheet button { cursor: pointer; }
 .sheet .sheet-body { user-select: text; }
+
+/* Access map on the home page (below the partner banners) */
+.home-access { margin-top: clamp(40px, 6vw, 64px); display: grid; grid-template-columns: 300px 1fr; gap: clamp(20px, 4vw, 44px); align-items: center; }
+.home-access-head h2 { font-size: clamp(20px, 2.4vw, 26px); margin-bottom: 10px; }
+.home-access-head p { color: var(--ink-2); font-size: 14px; }
+.home-access .map { aspect-ratio: 16 / 8; box-shadow: var(--raised); }
+@media (max-width: 860px) { .home-access { grid-template-columns: 1fr; } .home-access .map { aspect-ratio: 4 / 3.2; } }
+
+/* ===== Smartphone: keep photos visible — text panels sit BELOW the photo ===== */
+@media (max-width: 640px) {
+  .hero { height: auto; min-height: 0; max-height: none; display: flex; flex-direction: column; background: var(--brand-deep); }
+  .hero > img { position: relative; height: 62svh; min-height: 340px; }
+  .hero::after { display: none; }
+  .hero-glass, .page-hero .glass-title, .band .glass-title {
+    position: static; max-width: none; margin: 0; border: 0; border-radius: 0;
+    background: var(--brand-deep); backdrop-filter: none; -webkit-backdrop-filter: none; box-shadow: none;
+    padding: 22px var(--pad) 26px;
+  }
+  .hero-glass h1 { font-size: 25px; }
+  .hero-actions { margin-top: 16px; }
+
+  .page-hero { height: auto; display: flex; flex-direction: column; }
+  .page-hero img { position: relative; height: 230px; }
+  .page-hero::after { display: none; }
+  .page-hero .glass-title h1 { font-size: 24px; }
+
+  .band { min-height: 0; display: block; background: var(--brand-deep); }
+  .band > img { position: relative; height: 280px; }
+  .band::after { display: none; }
+  .band .wrap { padding: 0; }
+  .band .glass-title h2 { font-size: 21px; }
+  .band .glass-title p { font-size: 13.5px; }
+
+  /* video thumbnails: one per row, caption kept small and clear of the play button */
+  .grid.movies { grid-template-columns: 1fr; }
+  .yt .play { width: 58px; height: 58px; }
+  .yt .cap { font-size: 12px; left: 10px; bottom: 8px; right: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: left; }
+
+  /* compact footer (about 1/3 of the previous height) */
+  .site-footer { padding: 28px 0 calc(16px + env(safe-area-inset-bottom)); font-size: 12.5px; }
+  .foot-grid { gap: 16px; }
+  .foot-brand { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; align-items: center; }
+  .foot-brand .brand-plate { margin: 0; grid-row: span 2; padding: 4px 7px; }
+  .foot-brand .brand-plate img { height: 22px; }
+  .foot-brand p { font-size: 12px; line-height: 1.6; }
+  .foot-brand p:last-child { grid-column: 1 / -1; margin-top: 4px !important; }
+  .foot-grid h4 { display: none; }
+  .foot-grid ul { grid-template-columns: repeat(4, auto); justify-content: start; gap: 2px 14px; }
+  .foot-grid > div:last-child ul { grid-template-columns: 1fr 1fr; }
+  .foot-grid li a { display: inline-block; padding: 5px 0; font-size: 12px; }
+  .foot-bottom { margin-top: 16px; padding-top: 12px; font-size: 10.5px; gap: 6px; }
+  .foot-bottom small { font-size: 10px; }
+}

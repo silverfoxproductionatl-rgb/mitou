@@ -4,6 +4,7 @@
 文章・店舗・施設などのデータは tools/content.py にまとめています。
 """
 import pathlib
+from urllib.parse import quote
 from html import escape
 
 from content import (CARE_GROUPS, CHILDCARE, COMPANY, HISTORY, HOMES, NEWS,
@@ -154,8 +155,7 @@ def cta_block():
 def about_block():
     items = [("message", "創業者あいさつ", "Message", "about-founder", "創業者の写真"),
              ("outline", "会社概要", "Outline", "about-outline", "みとうメディカルのロゴ"),
-             ("precepts", "みとうメディカルの20訓", "20 Precepts", "about-precepts", "みとうメディカル20訓の書"),
-             ("access", "アクセスマップ", "Access", "about-access", "地図のイラスト")]
+             ("precepts", "みとうメディカルの20訓", "20 Precepts", "about-precepts", "みとうメディカル20訓の書")]
     cards = "".join(
         f'<a class="about-card" href="{BASE}/company/#{a}"><span class="about-media">{img(im, alt)}</span>'
         f'<span class="about-text"><small>{en}</small><b>{t}</b></span></a>'
@@ -167,6 +167,14 @@ def about_block():
     <div class="partner-banners reveal">
       <a href="http://www.kuraokaclinic.com/" target="_blank" rel="noopener"><img src="{BASE}/assets/img/banner-kuraoka.png" alt="Kuraoka Clinic バイリンガルの最先端医療サービス" loading="lazy"></a>
       <a href="http://kanaedental.com/" target="_blank" rel="noopener"><img src="{BASE}/assets/img/banner-kanae.png" alt="かなえデンタルクリニック" loading="lazy"></a>
+    </div>
+    <div class="home-access reveal" id="access">
+      <div class="home-access-head">
+        <span class="eyebrow">Access</span><h2>アクセスマップ</h2>
+        <p>{SITE['zip']} {SITE['address']}<br>地下鉄御堂筋線「長居」駅 5番出口すぐ</p>
+        <a class="btn btn-ghost" href="{maps_link(SITE['zip'] + ' ' + SITE['address'])}" target="_blank" rel="noopener">{SVG['map']}Googleマップで開く</a>
+      </div>
+      <div class="map"><iframe title="みとうメディカル株式会社 地図" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q={quote(SITE['zip'] + ' ' + SITE['address'])}&z=16&output=embed"></iframe></div>
     </div>
   </div>
 </section>
@@ -266,7 +274,7 @@ def build_home():
     biz_cards += card("派遣事業", k="Dispatch", summary="現在準備中です。", image="group", alt="みとうメディカルグループのスタッフ集合写真", cls="s4",
                       detail='<span class="k">Dispatch</span><h2>派遣事業</h2><p>派遣事業は現在準備中です。詳細が決まりしだい、お知らせいたします。</p>')
 
-    news_cards = "".join(news_card(n) for n in NEWS[:3])
+    news_cards = "".join(news_card(n, "feature" if i == 0 else "") for i, n in enumerate(NEWS[:3]))
 
     QUICK = {
         "pharmacy": ("ph-160", "みとう薬局 あびこ店の外観",
@@ -362,7 +370,7 @@ def build_home():
 <section class="section" aria-labelledby="movie-h">
   <div class="wrap">
     <div class="sec-head reveal"><span class="eyebrow">Movie</span><h2 id="movie-h">創業50周年記念ムービー</h2></div>
-    <div class="grid c2 reveal-stagger">
+    <div class="grid c2 movies reveal-stagger">
       {yt("_exSJeUjiwo", "創業50周年記念ムービー")}
       {yt("bGWrQFTwi4c", "みとうメディカル 紹介ムービー")}
     </div>
@@ -395,9 +403,9 @@ def build_home():
     write("index.html", html)
 
 
-def news_card(n):
+def news_card(n, cls=""):
     detail = f'<span class="k">{n["date"]}</span><h2>{n["title"]}</h2>{n["body"]}'
-    return card(n["title"], date=n["date"], image=n["img"], alt=n["alt"], contain=n.get("contain", False), detail=detail)
+    return card(n["title"], date=n["date"], image=n["img"], alt=n["alt"], contain=n.get("contain", False), cls=cls, detail=detail)
 
 
 def store_detail(p):
