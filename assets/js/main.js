@@ -77,7 +77,7 @@
   /* =========================================================
      Card modal: open / swipe left-right / swipe down to close
      ========================================================= */
-  const cards = [...document.querySelectorAll('.card[data-card]')];
+  const cards = [...document.querySelectorAll('[data-card]')];
   if (!cards.length) return;
 
   const icon = {
@@ -120,12 +120,12 @@
 
   const groupOf = card => {
     const g = card.closest('[data-group]');
-    return g ? [...g.querySelectorAll('.card[data-card]')] : [card];
+    return g ? [...g.querySelectorAll('[data-card]')] : [card];
   };
 
   const render = card => {
     current = card;
-    const img = card.querySelector('.card-media img');
+    const img = card.querySelector('.card-media img') || (card.dataset.img ? { src: card.dataset.img, alt: card.dataset.alt || '', style: {} } : null);
     const detail = card.querySelector('.card-detail');
     sheet.classList.toggle('no-media', !img);
     sheet.classList.toggle('portrait', card.classList.contains('card--portrait'));

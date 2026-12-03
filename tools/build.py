@@ -268,9 +268,33 @@ def build_home():
 
     news_cards = "".join(news_card(n) for n in NEWS[:3])
 
+    QUICK = {
+        "pharmacy": ("ph-160", "みとう薬局 あびこ店の外観",
+                     "<p>大阪市住吉区・阿倍野区に10店舗。本店および各支店ともに地域に根ざした薬局づくりをめざし、単に薬の販売だけではなく、調剤から来院者の服薬指導、栄養指導、ヘルパー派遣と一環管理をすることで、ご家族全員が安心して暮らせるように取り組んでいます。</p>"
+                     "<ul><li>住吉区：本店・清水丘店・美戸薬局・西みとう薬局・センター店・あびこ店</li><li>阿倍野区：西田辺店・阪南店・北畠店・しらかば薬局</li></ul>"),
+        "care": ("care-122", "八尾みとうの里の外観",
+                 "<p>大阪市・堺市・八尾市で、施設介護と在宅介護の両面から地域の暮らしを支えています。初任者研修や実務者研修を通じたスキルアップ、外国人留学生や特定技能の受け入れにも力を入れています。</p>"
+                 "<ul><li>通所介護（デイサービス）3事業所</li><li>小規模多機能型居宅介護 3事業所</li><li>グループホーム 4事業所</li><li>特定施設 3事業所</li><li>在宅部門（居宅介護支援・訪問介護）</li></ul>"),
+        "school": ("school-class", "研修スクールの講義風景",
+                   "<p>未経験者の方、介護福祉士の受験をお考えの方向けに研修スクールを行っています（大阪市住吉区長居西 みとう研修センター）。</p>"
+                   "<ul><li>みとう介護職員初任者研修：未経験の方向け、約2～3か月</li><li>みとう介護福祉士実務者研修：介護福祉士の受験をお考えの方向け、約半年</li></ul>"),
+        "childcare": ("child-140", "みとう保育ルームで遊ぶ子どもたち",
+                      "<p>お子さま一人ひとりを大切にし、保護者からも信頼され、地域のみなさまにも愛される保育園をめざします。</p>"
+                      "<ul><li>大阪市認可小規模保育園 みとう保育ルーム（6カ月～2歳児）</li><li>大阪市認可保育所 みとう保育園（6カ月～5歳児）</li></ul>"),
+        "company": ("group", "みとうメディカルグループの集合写真",
+                    "<p>昭和47（1972）年、町の小さな薬局から歴史をスタート。「軽医療と福祉の融合」という理念のもと、薬の提供から看取りまでを担える存在として地域貢献をめざしています。</p>"
+                    + dl([("設立", "昭和63年7月8日"), ("代表者", "倉岡　七恵"), ("所在地", "大阪府大阪市住吉区長居東4-6-8"), ("従業員数", "392名（2024年4月1日時点）")])),
+        "recruit": ("colleague-2", "屋外イベントで乾杯するスタッフ",
+                    "<p>「安心して一つの街に暮らせる社会をつくる」ためのサービスの提供を使命とし、一緒に働いてくれる方を募集しています。</p>"
+                    + dl([("求める人物像", "健康で明るく、笑顔で楽しく働ける人"), ("社風", "走りながら考える。即行動。")])
+                    + "<p style=\"margin-top:14px\">薬剤師・受付事務・介護スタッフなど、先輩スタッフの声もご覧いただけます。</p>"),
+    }
     quick = "".join(
-        f'<a href="{h}">{SVG[key]}<b>{l}</b><small>{key.upper()}</small></a>'
-        for key, l, h in NAV if key not in ("concept", "news"))
+        f'<article class="qcard" data-card data-img="{BASE}/assets/img/{QUICK[key][0]}.webp" data-alt="{QUICK[key][1]}">'
+        f'{SVG[key]}<b>{l}</b><small>{key.upper()}</small>'
+        f'<div class="card-detail"><span class="k">{key.upper()}</span><h2>{l}</h2>{QUICK[key][2]}'
+        + detail_actions(btn(h, "詳細を見る", "primary")) + '</div></article>'
+        for key, l, h in NAV if key in QUICK)
 
     ld = ('<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization",'
           f'"name":"{SITE["name"]}","url":"https://www.mitouph.com/","telephone":"+81-6-6607-0404",'
@@ -292,7 +316,7 @@ def build_home():
 </section>
 
 <section class="section first" aria-label="メニュー">
-  <div class="wrap"><nav class="quick reveal-stagger" aria-label="クイックリンク">{quick}</nav></div>
+  <div class="wrap"><div class="quick reveal-stagger" data-group="quick" aria-label="事業・会社の概要">{quick}</div></div>
 </section>
 
 <section class="section glow" id="concept" aria-labelledby="concept-h">
