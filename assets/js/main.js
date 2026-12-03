@@ -133,6 +133,9 @@
       media.src = img.currentSrc || img.src;
       media.alt = img.alt || '';
       media.style.objectPosition = img.style.objectPosition || '';
+      media.style.objectFit = card.classList.contains('card--contain') ? 'contain' : '';
+      media.style.padding = card.classList.contains('card--contain') ? '6% 10%' : '';
+      media.style.background = card.classList.contains('card--contain') ? '#fff' : '';
     } else {
       media.removeAttribute('src');
     }

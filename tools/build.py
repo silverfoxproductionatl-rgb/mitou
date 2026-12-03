@@ -58,18 +58,18 @@ def tel(n):
     return f'<a href="tel:{n.replace("-", "")}">{n}</a>'
 
 
-def card(title, *, k="", summary="", detail="", image=None, alt="", cls="", pos="", portrait=False, text=False, date=""):
+def card(title, *, k="", summary="", detail="", image=None, alt="", cls="", pos="", portrait=False, date="", contain=False):
     classes = ["card"]
     if portrait: classes.append("card--portrait")
-    if text: classes.append("card--text")
+    if contain: classes.append("card--contain")
     if cls: classes.append(cls)
-    media = f'<div class="card-media">{img(image, alt or title, pos=pos)}</div>' if image else ""
+    media = f'<div class="card-media">{img(image, alt or title, pos=pos)}</div>'
     date_html = f'<span class="date">{date}</span>' if date else ""
     k_html = f'<span class="k">{k}</span>' if k else ""
     sum_html = f"<p>{summary}</p>" if summary else ""
     return (f'<article class="{" ".join(classes)}" data-card>{media}'
             f'<span class="card-more" aria-hidden="true">+</span>'
-            f'<div class="card-glass">{date_html}{k_html}<h3>{title}</h3>{sum_html}</div>'
+            f'<div class="card-text">{date_html}{k_html}<h3>{title}</h3>{sum_html}</div>'
             f'<div class="card-detail">{detail}</div></article>')
 
 
@@ -107,7 +107,7 @@ def header(active):
     return f"""<header class="site-header">
   <div class="hdr-in">
     <a class="brand" href="{BASE}/" aria-label="{SITE['name']} トップページ">
-      <span class="brand-plate"><img src="{BASE}/assets/img/logo.png" alt="Mitou" width="96" height="39"></span>
+      <span class="brand-plate"><img src="{BASE}/assets/img/logo-wide.png" alt="Mitou" width="625" height="251"></span>
       <span class="brand-name">みとうメディカル</span>
     </a>
     <nav class="site-nav" id="site-nav" aria-label="メインメニュー">
@@ -153,7 +153,7 @@ def footer():
   <div class="wrap">
     <div class="foot-grid">
       <div class="foot-brand">
-        <span class="brand-plate"><img src="{BASE}/assets/img/logo.png" alt="Mitou" width="96" height="39" loading="lazy"></span>
+        <span class="brand-plate"><img src="{BASE}/assets/img/logo-wide.png" alt="Mitou" width="625" height="251" loading="lazy"></span>
         <p style="margin:0;font-weight:600;letter-spacing:.1em">{SITE['name']}</p>
         <p style="margin:6px 0 0">{SITE['zip']} {SITE['address']}<br>TEL {tel(SITE['tel'])}　FAX {SITE['fax']}<br>受付時間：{SITE['hours']}</p>
       </div>
@@ -237,7 +237,7 @@ def build_home():
              detail=f'<span class="k">{b["k"]}</span><h2>{b["t"]}</h2><p>{b["d"]}</p>'
                     + detail_actions(btn(BASE + b["href"], "詳細を見る", "primary")))
         for b in biz)
-    biz_cards += card("派遣事業", k="Dispatch", summary="現在準備中です。", text=True, cls="s4",
+    biz_cards += card("派遣事業", k="Dispatch", summary="現在準備中です。", image="group", alt="みとうメディカルグループのスタッフ集合写真", cls="s4",
                       detail='<span class="k">Dispatch</span><h2>派遣事業</h2><p>派遣事業は現在準備中です。詳細が決まりしだい、お知らせいたします。</p>')
 
     news_cards = "".join(news_card(n) for n in NEWS[:3])
@@ -347,7 +347,7 @@ def build_home():
 
 def news_card(n):
     detail = f'<span class="k">{n["date"]}</span><h2>{n["title"]}</h2>{n["body"]}'
-    return card(n["title"], text=True, date=n["date"], detail=detail)
+    return card(n["title"], date=n["date"], image=n["img"], alt=n["alt"], contain=n.get("contain", False), detail=detail)
 
 
 def store_detail(p):
@@ -417,7 +417,7 @@ def build_care():
                    f'<p class="reveal" style="max-width:820px;color:var(--ink-2)">{g["lead"]}</p>'
                    f'<div class="grid {cols} reveal-stagger" data-group="care-{gi}">{cards_html}</div>')
     homes = "".join(
-        card(h["name"], k=h["dept"], summary=h["addr"], text=True,
+        card(h["name"], k=h["dept"], summary=h["addr"], image=h["img"], alt="在宅部門の事業所の外観",
              detail=f'<span class="k">{h["dept"]}</span><h2>{h["name"]}</h2>'
                     + dl([("部門", h["dept"]), ("住所", h["addr"]), ("TEL", tel(h["tel"]))])
                     + detail_actions(btn("tel:" + h["tel"].replace("-", ""), "電話する", "primary", "tel"),

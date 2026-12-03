@@ -11,7 +11,7 @@
 | 項目 | 設定 |
 |---|---|
 | 方向性 / 印象 | D05 Corporate / B01 Trustworthy |
-| カード | S04 Heavily Rounded・C06 Frosted Glass・K03 Soft Shadow |
+| カード | S01 Square Corners・C02 Photo + Text・K04 Raised |
 | トップ / レイアウト / 写真 | H01 Full-Screen Photo・L04 Bento Grid・P01 Full Bleed |
 | メニュー / 背景 / 配色 | M04 Brand Color・BG1 White・CP5 Muted |
 | 書体 / 動き | T02 Mincho（Noto Serif JP）・A02 Elegant |
