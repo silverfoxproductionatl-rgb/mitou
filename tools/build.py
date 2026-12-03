@@ -42,7 +42,8 @@ SVG = {
 def img(name, alt, cls="", eager=False, pos=""):
     style = f' style="object-position:{pos}"' if pos else ""
     load = 'fetchpriority="high" decoding="async"' if eager else 'loading="lazy" decoding="async"'
-    return f'<img src="{BASE}/assets/img/{name}.webp" alt="{escape(alt)}" {load}{style}{" class=" + chr(34) + cls + chr(34) if cls else ""}>'
+    ext = "png" if name.startswith("logo") else "webp"
+    return f'<img src="{BASE}/assets/img/{name}.{ext}" alt="{escape(alt)}" {load}{style}{" class=" + chr(34) + cls + chr(34) if cls else ""}>'
 
 
 def maps_link(addr):
