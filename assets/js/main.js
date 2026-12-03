@@ -144,8 +144,7 @@
     const h = body.querySelector('h2');
     if (h) h.id = 'sheet-title';
     scroller.scrollTop = 0;
-    prevBtn.disabled = idx <= 0;
-    nextBtn.disabled = idx >= group.length - 1;
+    prevBtn.disabled = nextBtn.disabled = group.length < 2;
     counter.textContent = group.length > 1 ? `${idx + 1} / ${group.length}` : '';
   };
 
@@ -210,8 +209,8 @@
   };
 
   const go = (dir, fromX = 0) => {
-    const n = idx + dir;
-    if (busy || n < 0 || n >= group.length) { snap(); return; }
+    if (busy || group.length < 2) { snap(); return; }
+    const n = (idx + dir + group.length) % group.length;   // loops: never stuck at the ends
     busy = true;
     const w = sheet.offsetWidth;
     sheet.style.transition = `transform ${reduce ? 1 : 260}ms ${EASE}, opacity ${reduce ? 1 : 260}ms ${EASE}`;
@@ -296,8 +295,7 @@
     e.preventDefault();
     sheet.style.transition = 'none';
     if (axis === 'x') {
-      const edge = (dx > 0 && idx === 0) || (dx < 0 && idx === group.length - 1);
-      const x = edge ? dx * .3 : dx;
+      const x = group.length < 2 ? dx * .3 : dx;
       sheet.style.transform = `translateX(${x}px) rotate(${x / 80}deg)`;
       sheet.style.opacity = String(1 - Math.min(Math.abs(x) / 900, .35));
     } else {
@@ -311,8 +309,8 @@
   const end = () => {
     if (!axis || axis === 'scroll') { axis = null; return; }
     if (axis === 'x') {
-      if (dx < -60 && idx < group.length - 1) go(1, dx);
-      else if (dx > 60 && idx > 0) go(-1, dx);
+      if (dx < -60) go(1, dx);
+      else if (dx > 60) go(-1, dx);
       else snap();
     } else if (axis === 'y') {
       if (dy > 100) close(); else snap();
@@ -320,5 +318,56 @@
     axis = null; tracking = false;
   };
   sheet.addEventListener('touchend', end);
+
+  /* PC: drag with the mouse left/right to switch cards */
+  let md = null, dragged = false;
+  sheet.addEventListener('pointerdown', e => {
+    if (e.pointerType !== 'mouse' || e.button !== 0 || busy) return;
+    if (e.target.closest('a, button, iframe, input, textarea, select, .no-swipe')) return;
+    md = { x: e.clientX, y: e.clientY, axis: null, dx: 0 };
+    dragged = false;
+  });
+  addEventListener('pointermove', e => {
+    if (!md || e.pointerType !== 'mouse') return;
+    const dx = e.clientX - md.x, dy = e.clientY - md.y;
+    if (!md.axis) {
+      if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+      md.axis = Math.abs(dx) > Math.abs(dy) ? 'x' : 'none';
+      if (md.axis === 'x') { sheet.classList.add('dragging'); getSelection()?.removeAllRanges(); }
+    }
+    if (md.axis !== 'x') return;
+    e.preventDefault();
+    md.dx = dx; dragged = true;
+    sheet.style.transition = 'none';
+    sheet.style.transform = `translateX(${dx}px) rotate(${dx / 80}deg)`;
+    sheet.style.opacity = String(1 - Math.min(Math.abs(dx) / 900, .35));
+  });
+  addEventListener('pointerup', e => {
+    if (!md || e.pointerType !== 'mouse') return;
+    const { axis, dx } = md;
+    md = null;
+    sheet.classList.remove('dragging');
+    if (axis !== 'x') return;
+    if (dx < -60) go(1, dx); else if (dx > 60) go(-1, dx); else snap();
+  });
+  /* a drag that ends outside the card must not count as a click on the backdrop */
+  modal.addEventListener('click', e => { if (dragged) { e.stopPropagation(); dragged = false; } }, true);
+
+  /* PC: two-finger horizontal swipe on a trackpad */
+  let wheelX = 0, wheelLock = 0;
+  sheet.addEventListener('wheel', e => {
+    if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;   // vertical = normal scroll
+    e.preventDefault();
+    const now = Date.now();
+    if (now < wheelLock) return;
+    wheelX += e.deltaX;
+    if (Math.abs(wheelX) > 70) {
+      go(wheelX > 0 ? 1 : -1);
+      wheelX = 0;
+      wheelLock = now + 700;
+    }
+    clearTimeout(sheet._wt);
+    sheet._wt = setTimeout(() => { wheelX = 0; }, 180);
+  }, { passive: false });
   sheet.addEventListener('touchcancel', () => { axis = null; tracking = false; snap(); });
 })();

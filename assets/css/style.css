@@ -457,3 +457,7 @@ br.sp { display: none; }
 .foot-bottom .credit { margin-left: auto; text-align: right; align-self: flex-end; }
 .foot-bottom .credit a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 640px) { .foot-bottom .credit { margin-left: 0; text-align: left; } }
+.sheet { cursor: grab; }
+.sheet.dragging, .sheet.dragging * { cursor: grabbing; user-select: none; -webkit-user-select: none; }
+.sheet a, .sheet button { cursor: pointer; }
+.sheet .sheet-body { user-select: text; }

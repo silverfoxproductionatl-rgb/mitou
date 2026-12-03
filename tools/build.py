@@ -427,11 +427,11 @@ def build_pharmacy():
                  cls="feature" if (len(items) % 2 and i == 0) else "", detail=store_detail(p))
             for i, p in enumerate(items))
         blocks += (f'<div class="sub-head reveal"><h3>{area}の店舗</h3><span>{len(items)}店舗</span></div>'
-                   f'<div class="grid c3 reveal-stagger" data-group="ph-{len(blocks)}">{cards_html}</div>')
+                   f'<div class="grid c3 reveal-stagger">{cards_html}</div>')
     html = head("薬局事業", "大阪市住吉区・阿倍野区のみとう薬局。調剤から服薬指導、栄養指導、在宅のフォローまで、地域に根ざした薬局づくりをめざしています。店舗一覧・営業時間・アクセス。", "/pharmacy/") + header("pharmacy") + f"""<main id="main">
 {page_hero("Pharmacy", "薬局事業", "大阪市住吉区・阿倍野区に10店舗", "ph-166", "みとう薬局 西田辺店の外観")}
 {crumbs("薬局事業")}
-<section class="section first glow">
+<section class="section first glow" data-group="page">
   <div class="wrap">
     <div class="sec-head reveal"><h2>地域に根ざした、<br>「まちの相談所」として。</h2>
       <p>みとうメディカル株式会社薬局部門は、本店および各支店ともに地域に根ざした薬局づくりをめざし、単に薬の販売だけではなく、調剤から来院者の服薬指導、栄養指導、ヘルパー派遣と一環管理をすることで、ご家族全員が安心して暮らせるように、スタッフ一丸となって取り組んでおります。</p></div>
@@ -465,7 +465,7 @@ def build_care():
         cols = "c3" if len(g["items"]) % 3 == 0 else "c4" if len(g["items"]) == 4 else "c3"
         blocks += (f'<div class="sub-head reveal"><h3>{g["title"]}</h3><span>{len(g["items"])}事業所</span></div>'
                    f'<p class="reveal" style="max-width:820px;color:var(--ink-2)">{g["lead"]}</p>'
-                   f'<div class="grid {cols} reveal-stagger" data-group="care-{gi}">{cards_html}</div>')
+                   f'<div class="grid {cols} reveal-stagger">{cards_html}</div>')
     homes = "".join(
         card(h["name"], k=h["dept"], summary=h["addr"], image=h["img"], alt="在宅部門の事業所の外観",
              detail=f'<span class="k">{h["dept"]}</span><h2>{h["name"]}</h2>'
@@ -476,13 +476,13 @@ def build_care():
     html = head("介護事業", "大阪市・堺市・八尾市でデイサービス、小規模多機能型居宅介護、グループホーム、特定施設、居宅介護支援・訪問介護を運営。施設紹介動画・アクセス。", "/care/") + header("care") + f"""<main id="main">
 {page_hero("Care", "介護事業", "施設介護・在宅介護で、地域の暮らしを支えます", "care-707", "南花田みとうの里の外観")}
 {crumbs("介護事業")}
-<section class="section first glow">
+<section class="section first glow" data-group="page">
   <div class="wrap">
     <div class="sec-head reveal"><h2>多様な仲間とともに、<br>質の高いケアを。</h2>
       <p>みとうメディカル株式会社の介護部門では、スタッフがしっかりと成長できるよう、初任者研修や実務者研修を通じてスキルアップをサポートしています。また、介護現場での人手不足を補うため、外国人留学生や特定技能の受け入れにも力を入れています。多様な背景を持つ仲間たちと一緒に、皆さまに質の高いサービスをお届けできるよう、日々取り組んでいます。</p></div>
     {blocks}
     <div class="sub-head reveal" id="homes"><h3>在宅部門</h3><span>居宅介護支援・訪問介護</span></div>
-    <div class="grid c4 reveal-stagger" data-group="homes">{homes}</div>
+    <div class="grid c4 reveal-stagger">{homes}</div>
     <div class="panel reveal" id="disclosure" style="margin-top:clamp(40px,6vw,64px)">
       <span class="eyebrow">Document</span>
       <h3 style="font-size:20px">重要事項説明書・説明動画</h3>
@@ -507,7 +507,7 @@ def build_school():
     html = head("スクール事業", "みとう介護職員初任者研修・みとう介護福祉士実務者研修。未経験の方、介護福祉士の受験をお考えの方向けの研修スクールです（大阪市住吉区長居西）。", "/school/") + header("school") + f"""<main id="main">
 {page_hero("School", "スクール事業", "未経験から介護福祉士受験まで", "school-class", "研修スクールの講義風景")}
 {crumbs("スクール事業")}
-<section class="section first glow">
+<section class="section first glow" data-group="page">
   <div class="wrap">
     <div class="sec-head reveal"><h2>現場で通用する力を、<br>現場を知る講師から。</h2>
       <p>未経験者の方、介護福祉士の受験をお考えの方向けに研修スクールを行っています。会場は大阪市住吉区長居西2-11-14 みとう研修センター内です。</p></div>
@@ -538,7 +538,7 @@ def build_childcare():
     html = head("保育事業", "大阪市認可小規模保育園 みとう保育ルーム、大阪市認可保育所 みとう保育園（大阪市住吉区長居西）。保育理念・保育時間・年間行事。", "/childcare/") + header("childcare") + f"""<main id="main">
 {page_hero("Childcare", "保育事業", "大阪市認可の保育ルーム・保育園", "child-140", "みとう保育ルームで遊ぶ子どもたち", "50% 60%")}
 {crumbs("保育事業")}
-<section class="section first glow">
+<section class="section first glow" data-group="page">
   <div class="wrap">
     <div class="sec-head reveal"><h2>地域のみなさまにも<br>愛される保育園を。</h2>
       <p>お子さま一人ひとりを大切にし、保護者からも信頼され、地域のみなさまにも愛される保育園をめざします。</p></div>
@@ -632,7 +632,7 @@ def build_recruit():
     html = head("採用情報", "みとうメディカル株式会社の採用情報。求める人物像、先輩スタッフの声、働く仲間。薬剤師・受付事務・介護スタッフなど。", "/recruit/") + header("recruit") + f"""<main id="main">
 {page_hero("Recruit", "採用情報", "健康で明るく、笑顔で楽しく働ける方を募集しています", "colleague-2", "屋外イベントで乾杯するスタッフ", "50% 40%")}
 {crumbs("採用情報")}
-<section class="section first glow">
+<section class="section first glow" data-group="page">
   <div class="wrap">
     <div class="split">
       <div class="panel reveal">
@@ -680,7 +680,7 @@ def build_news():
     html = head("お知らせ", "みとうメディカル株式会社からのお知らせ。", "/news/") + header("news") + f"""<main id="main">
 {page_hero("News", "お知らせ", "", "hero-staff", "みとうメディカルのスタッフ", "50% 30%")}
 {crumbs("お知らせ")}
-<section class="section first glow">
+<section class="section first glow" data-group="page">
   <div class="wrap">
     <div class="grid c3 reveal-stagger" data-group="news">{cards_html}</div>
     <p class="note reveal" style="margin-top:24px">それ以前のお知らせは<a href="https://www.mitouph.com/category/news/page/2/" target="_blank" rel="noopener">現サイトのお知らせ一覧</a>をご覧ください（移行時に統合予定）。</p>
