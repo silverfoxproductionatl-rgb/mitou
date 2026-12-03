@@ -424,3 +424,14 @@ p { margin: 0 0 1em; }
 }
 br.sp { display: none; }
 @media (max-width: 640px) { br.sp { display: inline; } }
+
+/* small "About us" links at the bottom of the home page */
+.about-mini { padding: 0 0 clamp(36px, 5vw, 56px); }
+.about-mini .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 40px; border-top: 1px solid var(--line); padding-top: 26px; }
+.about-mini .eyebrow { margin-bottom: 2px; font-size: 10.5px; }
+.about-mini h2 { font-size: 16px; letter-spacing: .1em; }
+.about-mini ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 26px; }
+.about-mini a { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; font-size: 13.5px; text-decoration: none; color: var(--ink-2); transition: color .3s; }
+.about-mini a:hover { color: var(--brand); }
+.about-mini svg { width: 13px; height: 13px; color: var(--brand); }
+@media (max-width: 640px) { .about-mini ul { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; width: 100%; } .about-mini a { font-size: 13px; } }

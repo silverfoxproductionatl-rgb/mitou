@@ -148,6 +148,18 @@ def cta_block():
 """
 
 
+def about_block():
+    items = [("message", "創業者あいさつ"), ("outline", "会社概要"), ("precepts", "みとうメディカルの20訓"), ("access", "アクセスマップ")]
+    links = "".join(f'<li><a href="{BASE}/company/#{a}">{SVG["arrow"]}{t}</a></li>' for a, t in items)
+    return f"""<section class="about-mini" aria-labelledby="about-h">
+  <div class="wrap reveal">
+    <div class="about-mini-head"><span class="eyebrow">About us</span><h2 id="about-h">みとうメディカルについて</h2></div>
+    <ul>{links}</ul>
+  </div>
+</section>
+"""
+
+
 def footer():
     links = "".join(f'<li><a href="{h}">{l}</a></li>' for _, l, h in NAV)
     return f"""<footer class="site-footer">
@@ -342,7 +354,7 @@ def build_home():
   </div>
 </section>
 </main>
-""" + cta_block() + footer()
+""" + cta_block() + about_block() + footer()
     write("index.html", html)
 
 
