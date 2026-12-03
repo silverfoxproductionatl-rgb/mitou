@@ -215,7 +215,7 @@ def yt(vid, title):
 
 def build_home():
     biz = [
-        dict(t="薬局事業", k="Pharmacy", img="ph-24", cls="s7 tall m-full",
+        dict(t="薬局事業", k="Pharmacy", img="ph-160", cls="s7 tall m-full",
              s="大阪市住吉区・阿倍野区に10店舗。調剤から服薬指導、在宅のフォローまで。",
              d="みとうメディカル株式会社薬局部門は、本店および各支店ともに地域に根ざした薬局づくりをめざし、単に薬の販売だけではなく、調剤から来院者の服薬指導、栄養指導、ヘルパー派遣と一環管理をすることで、ご家族全員が安心して暮らせるように、スタッフ一丸となって取り組んでおります。",
              href="/pharmacy/"),
@@ -299,7 +299,7 @@ def build_home():
 </section>
 
 <section class="band" aria-labelledby="global-h">
-  {img("colleague-3", "外国人スタッフとともに働く職場の様子")}
+  {img("care-537", "グループホームで利用者さまと笑顔で過ごす外国人スタッフ", pos="50% 30%")}
   <div class="wrap">
     <div class="glass-title reveal">
       <span class="eyebrow">Diversity</span>
@@ -330,7 +330,7 @@ def build_home():
 </section>
 
 <section class="band" aria-labelledby="rec-h">
-  {img("colleague-2", "社内イベントで笑顔を見せるスタッフ")}
+  {img("colleague-2", "屋外イベントで乾杯するスタッフ", pos="50% 40%")}
   <div class="wrap">
     <div class="glass-title reveal">
       <span class="eyebrow">Recruit</span>
@@ -379,7 +379,7 @@ def build_pharmacy():
         blocks += (f'<div class="sub-head reveal"><h3>{area}の店舗</h3><span>{len(items)}店舗</span></div>'
                    f'<div class="grid c3 reveal-stagger" data-group="ph-{len(blocks)}">{cards_html}</div>')
     html = head("薬局事業", "大阪市住吉区・阿倍野区のみとう薬局。調剤から服薬指導、栄養指導、在宅のフォローまで、地域に根ざした薬局づくりをめざしています。店舗一覧・営業時間・アクセス。", "/pharmacy/") + header("pharmacy") + f"""<main id="main">
-{page_hero("Pharmacy", "薬局事業", "大阪市住吉区・阿倍野区に10店舗", "ph-24", "みとう薬局 本店の外観")}
+{page_hero("Pharmacy", "薬局事業", "大阪市住吉区・阿倍野区に10店舗", "ph-166", "みとう薬局 西田辺店の外観")}
 {crumbs("薬局事業")}
 <section class="section first glow">
   <div class="wrap">
@@ -580,7 +580,7 @@ def build_recruit():
                     + "".join(f"<h4>{q}</h4><p>{a}</p>" for q, a in s["qa"]))
         for s in STAFF)
     html = head("採用情報", "みとうメディカル株式会社の採用情報。求める人物像、先輩スタッフの声、働く仲間。薬剤師・受付事務・介護スタッフなど。", "/recruit/") + header("recruit") + f"""<main id="main">
-{page_hero("Recruit", "採用情報", "健康で明るく、笑顔で楽しく働ける方を募集しています", "colleague-2", "社内イベントのスタッフ", "50% 40%")}
+{page_hero("Recruit", "採用情報", "健康で明るく、笑顔で楽しく働ける方を募集しています", "colleague-2", "屋外イベントで乾杯するスタッフ", "50% 40%")}
 {crumbs("採用情報")}
 <section class="section first glow">
   <div class="wrap">
@@ -595,7 +595,7 @@ def build_recruit():
         <div class="sheet-actions"><a class="btn btn-primary" href="{SITE['line']}" target="_blank" rel="noopener">{SVG['line']}LINEで問い合わせる</a></div>
         <p class="note" style="margin-top:10px">募集要項は現在掲載準備中です。詳しくはお問い合わせください。</p>
       </div>
-      <div class="split-media reveal">{img("colleague-4", "スタッフの研修旅行の様子")}</div>
+      <div class="split-media reveal">{img("colleague-4", "スタッフの食事会の様子")}</div>
     </div>
   </div>
 </section>
@@ -614,7 +614,7 @@ def build_recruit():
       <p>みとうメディカルは、社内イベントや勉強会、研修会が非常に多い会社です。BBQを企画したり、フットサルチームがあったり、釣りクラブがあったり、スキー旅行があったり、ネスタリゾートへの研修旅行があったり。外部の研修を含めて、様々な機会を会社で企画し、外国人にも経験させてあげたいという、社長の思い、考えが社内に浸透しています。</p></div>
     <div class="bento reveal-stagger">
       <figure class="split-media s8" style="margin:0;aspect-ratio:auto">{img("group", "新年総会での集合写真")}</figure>
-      <figure class="split-media s4" style="margin:0;aspect-ratio:auto">{img("colleague-2", "社内イベントのスタッフ")}</figure>
+      <figure class="split-media s4" style="margin:0;aspect-ratio:auto">{img("colleague-2", "屋外イベントで乾杯するスタッフ")}</figure>
       <figure class="split-media s6" style="margin:0;aspect-ratio:auto">{img("colleague-3", "スキー旅行のスタッフ")}</figure>
       <figure class="split-media s6" style="margin:0;aspect-ratio:auto">{img("colleague-4", "食事会のスタッフ")}</figure>
     </div>

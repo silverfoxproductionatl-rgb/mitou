@@ -20,6 +20,26 @@ KEEP_PNG = {"logo", "logo-mark"}
 MAX_W = {"hero-staff": 2400, "group": 2000}
 
 
+TRIM_SIDES = {"ph-24", "ph-168"}  # 左右に単色の帯がある写真
+
+
+def trim_sides(im):
+    """左右の単色の帯（余白）を切り落とす。"""
+    rgb = im.convert("RGB")
+    w, h = rgb.size
+    def flat(x):
+        col = [rgb.getpixel((x, y)) for y in range(0, h, max(1, h // 60))]
+        ref = col[0]
+        return all(sum(abs(a - b) for a, b in zip(c, ref)) < 30 for c in col)
+    left = 0
+    while left < w // 3 and flat(left):
+        left += 1
+    right = w - 1
+    while right > w * 2 // 3 and flat(right):
+        right -= 1
+    return im.crop((left + 2, 0, right - 1, h)) if (left or right < w - 1) else im
+
+
 def fetch(url):
     req = urllib.request.Request(url, headers=UA)
     with urllib.request.urlopen(req, timeout=60) as r:
@@ -49,6 +69,8 @@ for name, urls in MANIFEST.items():
         continue
     if im.mode not in ("RGB", "RGBA"):
         im = im.convert("RGB")
+    if name in TRIM_SIDES:
+        im = trim_sides(im)
     w = MAX_W.get(name, 1600)
     if im.width > w:
         im = im.resize((w, round(im.height * w / im.width)), Image.LANCZOS)
