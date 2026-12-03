@@ -41,11 +41,15 @@ SVG = {
     "news": '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="5" y="6" width="22" height="20" rx="3"/><path d="M10 12h12M10 17h12M10 22h7"/></svg>',
 }
 
-def img(name, alt, cls="", eager=False, pos=""):
+def img(name, alt, cls="", eager=False, pos="", sizes="(max-width: 640px) 50vw, 420px"):
     style = f' style="object-position:{pos}"' if pos else ""
     load = 'fetchpriority="high" decoding="async"' if eager else 'loading="lazy" decoding="async"'
-    ext = "png" if name.startswith(("logo", "about-", "banner-")) else "webp"
-    return f'<img src="{BASE}/assets/img/{name}.{ext}" alt="{escape(alt)}" {load}{style}{" class=" + chr(34) + cls + chr(34) if cls else ""}>'
+    if name.startswith(("logo", "about-", "banner-")):
+        src = f'src="{BASE}/assets/img/{name}.png"'
+    else:
+        p = f"{BASE}/assets/img/{name}"
+        src = f'src="{p}.webp" srcset="{p}-m.webp 800w, {p}.webp 1600w" sizes="{sizes}"'
+    return f'<img {src} alt="{escape(alt)}" {load}{style}{" class=" + chr(34) + cls + chr(34) if cls else ""}>'
 
 
 def maps_link(addr):
@@ -213,7 +217,7 @@ def footer():
 
 def page_hero(eyebrow, title, sub, image, alt, pos="50% 50%"):
     return f"""<section class="page-hero">
-  {img(image, alt, eager=True, pos=pos)}
+  {img(image, alt, eager=True, pos=pos, sizes="100vw")}
   <div class="glass-title reveal"><span class="eyebrow">{eyebrow}</span><h1>{title}</h1>{f'<p>{sub}</p>' if sub else ''}</div>
 </section>
 """
@@ -310,7 +314,7 @@ def build_home():
           '"addressRegion":"大阪府","addressLocality":"大阪市住吉区","streetAddress":"長居東4-6-8","addressCountry":"JP"}}</script>\n')
     html = head("", SITE["desc"], "/").replace("</head>", ld + "</head>") + header("home") + f"""<main id="main">
 <section class="hero" aria-label="メインビジュアル">
-  {img("hero-staff", "笑顔で並ぶみとうメディカルのスタッフ", eager=True)}
+  {img("hero-staff", "笑顔で並ぶみとうメディカルのスタッフ", eager=True, sizes="100vw")}
   <div class="hero-glass glass-title reveal">
     <span class="eyebrow">Since 1972 ― Osaka</span>
     <h1>安心して一つの街に<br>暮らせる社会をつくる。</h1>
@@ -357,7 +361,7 @@ def build_home():
 </section>
 
 <section class="band" aria-labelledby="global-h">
-  {img("care-537", "グループホームで利用者さまと笑顔で過ごす外国人スタッフ", pos="60% 18%")}
+  {img("care-537", "グループホームで利用者さまと笑顔で過ごす外国人スタッフ", pos="60% 18%", sizes="100vw")}
   <div class="wrap">
     <div class="glass-title reveal">
       <span class="eyebrow">Diversity</span>
@@ -388,7 +392,7 @@ def build_home():
 </section>
 
 <section class="band" aria-labelledby="rec-h">
-  {img("colleague-2", "屋外イベントで乾杯するスタッフ", pos="50% 40%")}
+  {img("colleague-2", "屋外イベントで乾杯するスタッフ", pos="50% 40%", sizes="100vw")}
   <div class="wrap">
     <div class="glass-title reveal">
       <span class="eyebrow">Recruit</span>

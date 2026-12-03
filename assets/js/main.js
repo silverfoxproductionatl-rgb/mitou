@@ -220,7 +220,7 @@
     sheet.classList.toggle('no-media', !img);
     sheet.classList.toggle('portrait', card.classList.contains('card--portrait'));
     if (img) {
-      media.src = img.currentSrc || img.src;
+      media.src = img.src;
       media.alt = img.alt || '';
       media.style.objectPosition = img.style.objectPosition || '';
       media.style.objectFit = card.classList.contains('card--contain') ? 'contain' : '';
