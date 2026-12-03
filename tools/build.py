@@ -157,7 +157,7 @@ def about_block():
              ("outline", "会社概要", "Outline", "about-outline", "みとうメディカルのロゴ"),
              ("precepts", "みとうメディカルの20訓", "20 Precepts", "about-precepts", "みとうメディカル20訓の書")]
     cards = "".join(
-        f'<a class="about-card" href="{BASE}/company/#{a}"><span class="about-media">{img(im, alt)}</span>'
+        f'<a class="about-card{" pikon" if a == "message" else ""}" href="{BASE}/company/#{a}"><span class="about-media">{img(im, alt)}</span>'
         f'<span class="about-text"><small>{en}</small><b>{t}</b></span></a>'
         for a, t, en, im, alt in items)
     return f"""<section class="about-mini" aria-labelledby="about-h">
@@ -383,7 +383,7 @@ def build_home():
       <div><span class="eyebrow">News</span><h2 id="news-h">お知らせ</h2></div>
       <a class="btn btn-ghost" href="{BASE}/news/">{SVG['arrow']}一覧を見る</a>
     </div>
-    <div class="grid c3 reveal-stagger" data-group="news-home">{news_cards}</div>
+    <div class="grid c3 reveal-stagger" data-anim="float" data-group="news-home">{news_cards}</div>
   </div>
 </section>
 

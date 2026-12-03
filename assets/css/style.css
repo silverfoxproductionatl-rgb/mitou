@@ -525,3 +525,24 @@ br.sp { display: none; }
   100% { opacity: 1; transform: none; }
 }
 .bento[data-anim="deal"] { position: relative; }
+
+/* news cards: gentle floating dance (~3s) */
+.floaty { animation: floaty 1.5s ease-in-out 2 both; }
+@keyframes floaty {
+  0%   { transform: translateY(0) rotate(0); }
+  25%  { transform: translateY(-12px) rotate(-1.2deg); }
+  50%  { transform: translateY(0) rotate(0); }
+  75%  { transform: translateY(-7px) rotate(1deg); }
+  100% { transform: translateY(0) rotate(0); }
+}
+/* founder card: pikon pikon (two quick hops) */
+.pikon.hop { animation: pikon 1s cubic-bezier(.3,.7,.4,1) both; }
+@keyframes pikon {
+  0%   { transform: translateY(0) scale(1, 1); }
+  12%  { transform: translateY(0) scale(1.04, .94); }
+  25%  { transform: translateY(-16px) scale(.98, 1.03); }
+  38%  { transform: translateY(0) scale(1.03, .96); }
+  50%  { transform: translateY(-10px) scale(.99, 1.02); }
+  62%  { transform: translateY(0) scale(1.02, .98); }
+  75%, 100% { transform: translateY(0) scale(1, 1); }
+}

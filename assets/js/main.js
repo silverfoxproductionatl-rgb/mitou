@@ -102,6 +102,32 @@
     }, '0px 0px -20% 0px');
   });
 
+  /* ---------- News cards: float gently for about 3 seconds ---------- */
+  document.querySelectorAll('[data-anim="float"]').forEach(box => {
+    if (reduce) return;
+    onView(box, () => setTimeout(() => {
+      [...box.children].forEach((k, i) => {
+        const inner = k.querySelector('.card-media, .card-text') ? k : k;
+        inner.style.animationDelay = (i * 160) + 'ms';
+        inner.classList.add('floaty');
+        setTimeout(() => { inner.classList.remove('floaty'); inner.style.animationDelay = ''; }, 3200 + i * 160);
+      });
+    }, 700));
+  });
+
+  /* ---------- Founder card: "pikon pikon" hops while it is on screen ---------- */
+  document.querySelectorAll('.pikon').forEach(el => {
+    if (reduce) return;
+    let timer = null;
+    const hop = () => { el.classList.remove('hop'); void el.offsetWidth; el.classList.add('hop'); };
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting && !timer) { setTimeout(hop, 500); timer = setInterval(hop, 4000); }
+      else if (!e.isIntersecting && timer) { clearInterval(timer); timer = null; }
+    }), { threshold: .4 });
+    io.observe(el);
+    el.addEventListener('animationend', () => el.classList.remove('hop'));
+  });
+
   /* ---------- YouTube facade (loads only on click) ---------- */
   const bindYt = scope => scope.querySelectorAll('.yt:not([data-bound])').forEach(b => {
     b.dataset.bound = '1';
